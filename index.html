@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfigurator Schallschutzkabinen</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <div class="container">
+        
+        <h1>Konfigurator Schallschutzkabinen</h1>
+
+        <h2>Kabinenart</h2>
+        <section class="config-section">
+            <div class="full-width-select">
+                <label for="cabin-type">Typ</label>
+                <select id="cabin-type">
+                    <option value="Standard">Standard</option>
+                    <option value="Mittel">Mittel</option>
+                    <option value="HighEnd">HighEnd</option>
+                </select>
+            </div>
+        </section>
+
+        <h2>Abmessungen</h2>
+        <section class="config-section">
+            <div class="input-group">
+                <label for="length">Länge (mm)</label>
+                <input type="number" id="length" min="1000" placeholder="z.B. 4000" required>
+            </div>
+            <div class="input-group">
+                <label for="width">Breite (mm)</label>
+                <input type="number" id="width" min="1000" placeholder="z.B. 3000" required>
+            </div>
+            <div class="input-group">
+                <label for="height">Höhe (mm)</label>
+                <input type="number" id="height" min="2000" placeholder="z.B. 2500" required>
+            </div>
+        </section>
+
+        <h2>Kabinenaufbau</h2>
+        <section class="config-section">
+            <div class="full-width-select">
+                <label for="wall-construction">Wandaufbau</label>
+                <select id="wall-construction">
+                    <option value="83mm">83mm</option>
+                    <option value="103mm">103mm</option>
+                    <option value="123mm">123mm</option>
+                    <option value="173mm">173mm</option>
+                </select>
+            </div>
+
+            <div class="full-width-select">
+                <label for="ceiling-execution">Deckenausführung</label>
+                <select id="ceiling-execution">
+                    <option value="Mit Decke">Mit Decke</option>
+                    <option value="Ohne Decke">Ohne Decke</option>
+                </select>
+            </div>
+
+            <div id="ceiling-construction-container" class="hidden full-width-select">
+                <label for="ceiling-construction">Deckenaufbau</label>
+                <select id="ceiling-construction">
+                    <option value="gleich Wandaufbau">gleich Wandaufbau</option>
+                    <option value="83mm">83mm</option>
+                    <option value="103mm">103mm</option>
+                    <option value="123mm">123mm</option>
+                    <option value="173mm">173mm</option>
+                </select>
+            </div>
+        </section>
+
+        <h2>Lackierung</h2>
+        <section class="config-section">
+            <div class="full-width-select">
+                <label for="paint-type">Lackierung</label>
+                <select id="paint-type">
+                    <option value="Unbehandelt">Unbehandelt</option>
+                    <option value="Standardlackierung">Standardlackierung</option>
+                    <option value="Strukturlackierung">Strukturlackierung</option>
+                </select>
+            </div>
+
+            <div id="painted-surfaces-container" class="hidden full-width-select">
+                <label for="painted-surfaces">Lackierte Flächen</label>
+                <select id="painted-surfaces">
+                    <option value="Wand außen">Wand außen</option>
+                    <option value="Wand und Decke außen">Wand und Decke außen</option>
+                    <option value="Wand beideseitig und Decke innen">Wand beideseitig und Decke innen</option>
+                    <option value="Wand und Decke beidseitig">Wand und Decke beidseitig</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="ral-color">RAL-Ton</label>
+                <input type="text" id="ral-color" placeholder="z.B. RAL 7035">
+            </div>
+        </section>
+
+        <h2>Verglasungen</h2>
+        <section class="config-section">
+            <div class="input-group">
+                <label for="glazing-quantity">Verglasungen Stückzahl</label>
+                <input type="number" id="glazing-quantity" min="0" value="0">
+            </div>
+
+            <div class="full-width-select">
+                <label for="glazing-type">Verglasung</label>
+                <select id="glazing-type">
+                    <option value="VSG 8mm">VSG 8mm</option>
+                    <option value="Ipaphon">Ipaphon</option>
+                    <option value="Schweißschutzglas">Schweißschutzglas</option>
+                </select>
+            </div>
+        </section>
+
+        <h2>Türen/Tore</h2>
+        <section class="config-section" id="doors-container">
+            <div class="door-group" id="door-group-1">
+                <label for="door-type-1">Tür 1</label>
+                <select id="door-type-1" class="door-type-select full-width-select" data-door-number="1">
+                    <option value="ohne">ohne</option>
+                    <option value="Flügeltür">Flügeltür</option>
+                    <option value="Doppelflügeltür">Doppelflügeltür</option>
+                    <option value="Schiebetür">Schiebetür</option>
+                    <option value="Doppelschiebetür">Doppelschiebetür</option>
+                    <option value="Hubtor">Hubtor</option>
+                </select>
+                <div class="door-dimensions hidden" id="door-dimensions-1">
+                    <div class="input-group dimension-group">
+                        <label for="door-length-1">Länge (mm)</label>
+                        <input type="number" id="door-length-1" min="100" placeholder="900">
+                    </div>
+                    <div class="input-group dimension-group">
+                        <label for="door-width-1">Breite (mm)</label>
+                        <input type="number" id="door-width-1" min="100" placeholder="2000">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <h2>Belüftung</h2>
+        <section class="config-section">
+            <label>Belüftung</label>
+            <div class="radio-group">
+                <input type="radio" id="ventilation-yes" name="ventilation" value="Ja">
+                <label for="ventilation-yes">Ja</label>
+                <input type="radio" id="ventilation-no" name="ventilation" value="Nein" checked>
+                <label for="ventilation-no">Nein</label>
+            </div>
+
+            <div id="ventilation-details" class="hidden">
+                <div class="input-group">
+                    <label for="air-volume">Luftmenge (m³/h)</label>
+                    <input type="number" id="air-volume" min="1" placeholder="z.B. 1000">
+                </div>
+                <label>Ventilator</label>
+                <div class="radio-group">
+                    <input type="radio" id="fan-yes" name="fan" value="Ja">
+                    <label for="fan-yes">Ja</label>
+                    <input type="radio" id="fan-no" name="fan" value="Nein" checked>
+                    <label for="fan-no">Nein</label>
+                </div>
+            </div>
+        </section>
+
+        <h2>Beleuchtung</h2>
+        <section class="config-section">
+            <label>Beleuchtung</label>
+            <div class="radio-group">
+                <input type="radio" id="lighting-yes" name="lighting" value="Ja">
+                <label for="lighting-yes">Ja</label>
+                <input type="radio" id="lighting-no" name="lighting" value="Nein" checked>
+                <label for="lighting-no">Nein</label>
+            </div>
+
+            <div id="lighting-details" class="hidden">
+                <div class="input-group">
+                    <label for="required-lux">geforderte Lux</label>
+                    <input type="number" id="required-lux" min="1" placeholder="z.B. 500">
+                </div>
+            </div>
+        </section>
+
+        
+        <h2>Ergebnis und Zusammenfassung</h2>
+        <section class="config-section">
+            <h3>Grafische Darstellung </h3>
+            <div id="cabin-graphic" class="graphic-placeholder">
+                <p>Platzhalter für die 3D-Ansicht der Kabine (Länge, Breite, Höhe).</p>
+            </div>
+
+            <button id="generate-summary" class="button primary">Zusammenfassung generieren</button>
+            
+            <div id="summary-output-container" class="hidden">
+                <h3>Zusammenfassung</h3>
+                <pre id="summary-output" class="summary-output"></pre>
+                
+                <div id="share-buttons">
+                    <button class="button" onclick="shareSummary('email')">✉️ E-Mail senden</button>
+                    <button class="button" onclick="shareSummary('whatsapp')">💬 WhatsApp teilen</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

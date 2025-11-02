@@ -1,0 +1,250 @@
+/* Globale Stile und Mobile-First-Optimierung für iPhone 15 Pro (393px Breite) */
+
+:root {
+    /* iOS-ähnliche Farben */
+    --primary-color: #007aff; /* System Blue */
+    --secondary-color: #f6f6f6; /* Heller Hintergrund für Sektionen */
+    --border-color: #e5e5ea; /* Subtile iOS-Linien */
+    --input-bg-color: #ffffff; /* Weißer Hintergrund für Eingaben */
+    --spacing: 16px;
+    /* Systemschriftart für iOS */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    background-color: #f2f2f7; /* iOS-typischer, leicht grauer Hintergrund */
+    color: #000;
+    -webkit-text-size-adjust: 100%;
+}
+
+.container {
+    padding: var(--spacing) 0; /* Padding nur oben/unten */
+    max-width: 450px; 
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: 700; /* Bold */
+    color: #000;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-top: 20px;
+}
+
+/* Sektionen im Stil von iOS-Gruppentabellen */
+.config-section {
+    background-color: var(--input-bg-color);
+    margin-bottom: 25px;
+    border-top: 0.5px solid var(--border-color);
+    border-bottom: 0.5px solid var(--border-color);
+    padding: 0 var(--spacing);
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 600; /* Semi-Bold */
+    color: #6c6c70; /* Grau für Sektionsüberschriften */
+    padding: 10px var(--spacing);
+    margin: 0;
+    text-transform: uppercase;
+    background-color: transparent; /* Überschrift-Hintergrund neutral */
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin: 15px 0 5px 0;
+}
+
+/* Einzelne Zeilen/Inputs */
+.input-group,
+.full-width-select {
+    display: flex;
+    justify-content: space-between; /* Elemente in einer Zeile */
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border-color); /* Separator zwischen Feldern */
+}
+
+.config-section > div:last-child {
+    border-bottom: none; /* Kein Separator am Ende der Sektion */
+}
+
+label {
+    font-weight: 400; /* Regular */
+    font-size: 16px;
+    color: #000;
+    flex-shrink: 0; /* Verhindert, dass das Label kleiner wird */
+    margin-right: 15px;
+}
+
+/* Eingabefelder und Dropdowns */
+input[type="number"], 
+input[type="text"], 
+select {
+    flex-grow: 1; 
+    padding: 8px 0;
+    border: none;
+    background-color: transparent; 
+    font-size: 16px;
+    color: #3a3a3c;
+    -webkit-appearance: none; 
+    appearance: none;
+    text-align: right; /* Text rechtsbündig für iOS-Feeling */
+    min-width: 0; /* Für Flexbox */
+}
+
+/* Radio Buttons (iOS Segmented Control Stil) */
+.radio-group {
+    display: flex;
+    overflow: hidden;
+    border: 1px solid var(--primary-color);
+    border-radius: 9px;
+    margin: 8px 0;
+    width: 100%;
+}
+
+.radio-group label {
+    flex: 1;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 8px 0;
+    text-align: center;
+    cursor: pointer;
+    color: var(--primary-color);
+    background-color: var(--input-bg-color);
+    border-left: 1px solid var(--primary-color);
+    margin: 0;
+}
+
+.radio-group label:first-child {
+    border-left: none;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group input[type="radio"]:checked + label {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+
+/* Türen/Tore spezielle Layouts */
+.door-group {
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border-color);
+}
+
+.door-dimensions {
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* Kein Gap, da die Inputs bereits in input-group sind */
+    padding-top: 10px;
+}
+
+.dimension-group {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: none; 
+}
+.dimension-group:last-child {
+    padding-bottom: 0;
+}
+
+.dimension-group label {
+    font-size: 15px;
+    color: #6c6c70;
+    font-weight: 400;
+    margin-right: 15px;
+}
+.dimension-group input {
+    text-align: right;
+}
+
+/* Buttons (iOS-Style) */
+.button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600; /* Semi-Bold */
+    transition: background-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 5px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+}
+
+.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.primary:active {
+    background-color: #0056b3;
+}
+
+/* Ausgabebereich */
+.summary-output {
+    background-color: var(--secondary-color);
+    padding: var(--spacing);
+    border-radius: 10px;
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    color: #3a3a3c;
+    overflow-x: auto;
+}
+
+.graphic-placeholder {
+    height: 150px;
+    background-color: #f2f2f7; 
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #6c6c70;
+    font-weight: 500;
+}
+
+/* Hilfsklasse für JavaScript */
+.hidden {
+    display: none !important;
+}
+
+/* Share Buttons Layout */
+#share-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#share-buttons button {
+    font-size: 15px;
+    background-color: #e5e5ea;
+    color: #000;
+    box-shadow: none;
+}
+#share-buttons button:nth-child(1) { 
+    color: var(--primary-color);
+}
+#share-buttons button:nth-child(2) { 
+    background-color: #25d366; 
+    color: white;
+}
